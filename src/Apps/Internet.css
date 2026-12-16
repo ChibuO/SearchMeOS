@@ -1,0 +1,134 @@
+.internet-app * {
+    margin: 0;
+    padding: 0;
+}
+
+.internet-app {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: url('../Images/web.jpg') center center/cover no-repeat;
+    /*for reducing opacity */
+    background-color: rgba(0,0,0,0.7);
+    background-blend-mode: multiply;
+}
+
+.internet-app-inner {
+    text-align: center;
+    margin-bottom: 50px;
+    /* border: 2px solid red; */
+}
+
+
+#internet-search-div {
+    text-align: center;
+    position: relative;
+    /* border: 2px solid blue; */
+    width: 50%;
+}
+
+#internet-title {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    width: 100%;
+    font-weight: 400;
+    color: white;
+}
+
+/* text box */
+
+.internet-input-div {
+    margin: 0;
+    padding: 5px;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 50px;
+    gap: 10px;
+}
+
+#internet-input {
+    padding: 5px;
+    border: none;
+    border-radius: 5px;
+    color: #333;
+    font-size: 14px;
+    flex: 1;
+    letter-spacing: .5px;
+}
+
+#internet-input:focus {
+    outline: none;
+}
+
+.internet-send {
+  color: #646464;
+  margin: 0;
+  font-size: 18px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 3px 5px 0 5px;
+  transition: transform .2s;
+}
+
+.internet-send:hover {
+  transform: scale(1.2);
+  color: #333;
+}
+
+.internet-send:active {
+  color: var(--messages-accent-color-2);
+}
+
+.internet-app iframe {
+    width: 100%;
+}
+
+/* bookmark */
+
+.internet-btn {
+    background-color: rgba(128, 128, 128, 0.418);
+    color: white;
+    border: none;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 50px;
+    font-size: 14px;
+    transition: background-color .3s ease;
+    user-select: none;
+}
+
+.internet-btn:hover {
+    background-color: rgba(0, 4, 255, 0.418);
+    /* transform: scale(1.05); */
+}
+
+.home-btn-div {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+}
+
+#bookmarks-div {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.history-div {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+}
+
+/* .bookmark-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+} */

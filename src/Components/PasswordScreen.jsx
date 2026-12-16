@@ -24,13 +24,13 @@ export const PasswordScreen = ({ appName, bgColor, unlockWindow, givenEntry = ""
   return (
     <div className='pw-screen-div' style={{ "backgroundColor": bgColor }}>
       <div className='pw-screen-inner'>
-      <h3 id="pw-title" className="secondary-font">Enter Password</h3>
-      <PasswordForm 
-        handlePassword={checkPassword} 
-        inputId={inputId} 
-        hint={hint} 
-        forgotPassword={forgotPassword} 
-        clickForgotPassword={clickForgotPassword} />
+        <h3 id="pw-title" className="secondary-font">Enter Password</h3>
+        <PasswordForm
+          handlePassword={checkPassword}
+          inputId={inputId}
+          hint={hint}
+          forgotPassword={forgotPassword}
+          clickForgotPassword={clickForgotPassword} />
       </div>
     </div>
   )
