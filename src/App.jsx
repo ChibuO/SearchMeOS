@@ -109,6 +109,15 @@ export const App = () => {
     const menuRef = useRef(null);
 
     useEffect(() => {
+        const desktopAlertKey = 'desktopPlayAlertShown';
+
+        if (window.innerWidth < 600 && !sessionStorage.getItem(desktopAlertKey)) {
+            sessionStorage.setItem(desktopAlertKey, 'true');
+            window.alert('This game should be played on desktop.');
+        }
+    }, []);
+
+    useEffect(() => {
         const handleClickOutside = (e) => {
             if (e.target.id != "start-button" && menuRef?.current && !menuRef.current?.contains(e.target)) {
                 setShowStartMenu(false);

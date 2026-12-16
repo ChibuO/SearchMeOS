@@ -94,12 +94,13 @@ const Window = ({ windowName, windowState, unlockWindow, hideWindow, bringToFron
             onClick={() => hideWindow(windowName, windowState, 'minimize')}>
               <TbArrowsDiagonalMinimize2 />
           </button>
-          <button 
+          {/* commenting out bc it's not implemented */}
+          {/* <button 
             className="control-button" 
             onMouseDown={(event) => {event.preventDefault()}}
             onClick={() => {}}>
               <TbMaximize />
-          </button>
+          </button> */}
           <button 
             className="control-button" 
             onMouseDown={(event) => {event.preventDefault()}} 

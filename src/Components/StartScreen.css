@@ -27,8 +27,12 @@
     border-radius: 10px;
     align-items: center;
     width: 60%;
+    max-height: 80%;
+    overflow-y: auto;
     transition: opacity 0.3s ease;
     cursor: default;
+    scrollbar-color: rgb(177, 177, 177) transparent;
+    scrollbar-width: thin;
 }
 
 #start-screen-text-div:hover {
@@ -42,4 +46,10 @@
     white-space: pre-wrap;
     line-height: 30px;
     text-align: left;
+}
+
+@media (max-width: 599px) {
+    .start-screen {
+        background-size: contain;
+    }
 }
