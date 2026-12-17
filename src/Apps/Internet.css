@@ -15,12 +15,29 @@
     /*for reducing opacity */
     background-color: rgba(0,0,0,0.7);
     background-blend-mode: multiply;
+    --internet-btn-bg-color: rgba(128, 128, 128, 0.418);
+    --internet-btn-bg-color-hover: rgba(0, 4, 255, 0.418);
+    --internet-btn-bg-color-active: rgb(17,23,105);
 }
 
 .internet-app-inner {
-    text-align: center;
-    margin-bottom: 50px;
-    /* border: 2px solid red; */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: relative;
+    box-sizing: border-box;
+    width: 90%;
+    height: 90%;
+}
+
+.website-container {
+    border: 1px solid var(--internet-btn-bg-color-active);
+}
+
+.internet-app iframe {
+    width: 100%;
+    height: 100%;
 }
 
 
@@ -28,7 +45,7 @@
     text-align: center;
     position: relative;
     /* border: 2px solid blue; */
-    width: 50%;
+    width: 60%;
 }
 
 #internet-title {
@@ -79,33 +96,31 @@
 
 .internet-send:hover {
   transform: scale(1.2);
-  color: #333;
+  color: var(--internet-btn-bg-color-active);
 }
 
-.internet-send:active {
+/* .internet-send:active {
   color: var(--messages-accent-color-2);
-}
-
-.internet-app iframe {
-    width: 100%;
-}
+} */
 
 /* bookmark */
 
 .internet-btn {
-    background-color: rgba(128, 128, 128, 0.418);
+    background-color: var(--internet-btn-bg-color);
     color: white;
     border: none;
     cursor: pointer;
-    padding: 5px 10px;
+    padding: 10px 15px;
     border-radius: 50px;
     font-size: 14px;
     transition: background-color .3s ease;
     user-select: none;
+    text-align: center;
+    /* width: min-content; */
 }
 
 .internet-btn:hover {
-    background-color: rgba(0, 4, 255, 0.418);
+    background-color: var(--internet-btn-bg-color-hover);
     /* transform: scale(1.05); */
 }
 
@@ -115,20 +130,137 @@
     left: 10px;
 }
 
+#home-btn {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 10px;
+    border-radius: 50%;
+    font-size: 20px;
+    margin-right: 10px;
+    cursor: pointer;
+    background-color: rgba(128, 128, 128, 0.418);
+    color: white;
+    user-select: none;
+}
+
+#home-btn:hover {
+    background-color: rgba(0, 4, 255, 0.418);
+}
+
 #bookmarks-div {
     position: absolute;
     top: 10px;
     right: 10px;
-}
-
-.history-div {
-    position: absolute;
-    bottom: 10px;
-    right: 10px;
+    /* border: 1px solid green; */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
 }
 
 /* .bookmark-btn {
-    position: absolute;
-    top: 10px;
-    right: 10px;
+    text-align: ;
 } */
+
+#bookmarks-btn-div {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: right;
+    /* border: 1px solid purple; */
+}
+
+#bookmarks-btn-div.bookmarks-slide-in {
+    animation: bookmarks-slide-in 220ms ease-out both;
+}
+
+#bookmarks-btn-div.bookmarks-slide-out {
+    animation: bookmarks-slide-out 220ms ease-in both;
+    pointer-events: none;
+}
+
+@keyframes bookmarks-slide-in {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bookmarks-slide-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(-12px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #bookmarks-btn-div.bookmarks-slide-in,
+    #bookmarks-btn-div.bookmarks-slide-out,
+    #history-btn-div.history-slide-in,
+    #history-btn-div.history-slide-out {
+        animation-duration: 1ms;
+    }
+}
+
+#history-div {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    /* border: 1px solid green; */
+    display: flex;
+}
+
+#history-btn-div {
+    margin-right: 10px;
+    display: flex;
+    gap: 10px;
+    /* border: 1px solid purple; */
+}
+
+#history-btn-div.history-slide-in {
+    animation: history-slide-in 220ms ease-out both;
+}
+
+#history-btn-div.history-slide-out {
+    animation: history-slide-out 220ms ease-in both;
+    pointer-events: none;
+}
+
+@keyframes history-slide-in {
+    from {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes history-slide-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(12px);
+    }
+}
+
+#history-btn-div .history-btn:hover {
+    text-decoration: underline;
+}

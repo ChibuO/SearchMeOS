@@ -133,11 +133,11 @@
 }
 
 #document-back-icon:hover {
-    background-color: rgba(from var(--docs-light-color) r g b / 0.1);;
+    background-color: rgba(from var(--docs-light-color) r g b / 0.1);
 }
 
 #document-back-icon:active {
-    background-color: rgba(from var(--docs-light-color) r g b / 0.5);;
+    background-color: rgba(from var(--docs-light-color) r g b / 0.5);
 }
 
 .document-inner-div {
